@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cvič Sám Banská Bystrica — Súkromná posilňovňa, celý priestor len pre teba</title>
+<meta name="description" content="Privátna posilňovňa v Banskej Bystrici. Rezervuj si slot, otvor QR kódom, cvič bez davov a bez čakania na stroje. Otvorené nonstop.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F0F0E;
+    --paper:#F5F2EA;
+    --brass:#C9A876;
+    --olive:#2C2E29;
+    --mute:#8B8378;
+    --line: rgba(245,242,234,0.14);
+    --line-dark: rgba(15,15,14,0.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  /* reduced motion */
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* NAV */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    background:rgba(245,242,234,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-dark);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;padding:20px 32px;max-width:1120px;margin:0 auto;}
+  .logo{font-family:'Fraunces',serif;font-weight:600;font-size:20px;letter-spacing:-0.01em;}
+  .logo span{color:var(--brass);}
+  .nav-links{display:flex;gap:36px;font-size:14px;letter-spacing:0.02em;}
+  .nav-links a{opacity:0.75;transition:opacity .2s;}
+  .nav-links a:hover{opacity:1;}
+  .nav-cta{
+    background:var(--ink); color:var(--paper); padding:10px 20px; border-radius:2px;
+    font-size:13px; letter-spacing:0.04em; text-transform:uppercase;
+    transition:background .2s;
+  }
+  .nav-cta:hover{background:var(--olive);}
+  @media (max-width:780px){ .nav-links{display:none;} }
+
+  /* HERO */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex; align-items:center;
+    background:var(--ink); color:var(--paper);
+    padding-top:90px;
+    overflow:hidden;
+  }
+  .hero-grid{
+    width:100%; display:grid; grid-template-columns:1.15fr 0.85fr; gap:60px; align-items:center;
+    padding:60px 0 100px;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace; font-size:13px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--brass); margin-bottom:28px; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--brass); display:inline-block; animation:pulse 2.4s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+  h1{
+    font-family:'Fraunces',serif; font-weight:600; font-optical-sizing:auto;
+    font-size:clamp(42px,6.2vw,78px); line-height:1.02; letter-spacing:-0.015em;
+    margin-bottom:28px;
+  }
+  h1 em{font-style:italic; color:var(--brass); font-weight:500;}
+  .hero p.lead{
+    font-size:18px; line-height:1.65; color:rgba(245,242,234,0.72); max-width:480px; margin-bottom:40px;
+  }
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--brass); color:var(--ink); padding:16px 30px; border-radius:2px;
+    font-size:14px; font-weight:600; letter-spacing:0.03em; text-transform:uppercase;
+    display:inline-flex; align-items:center; gap:10px;
+    transition:transform .25s, background .25s;
+  }
+  .btn-primary:hover{background:#dab984; transform:translateY(-2px);}
+  .btn-ghost{
+    border:1px solid rgba(245,242,234,0.3); color:var(--paper); padding:16px 28px; border-radius:2px;
+    font-size:14px; letter-spacing:0.03em; text-transform:uppercase;
+    transition:border-color .25s, background .25s;
+  }
+  .btn-ghost:hover{border-color:var(--brass); background:rgba(201,168,118,0.08);}
+
+  /* signature visual: the key / slot dial */
+  .key-visual{position:relative; display:flex; align-items:center; justify-content:center;}
+  .dial{
+    width:100%; max-width:380px; aspect-ratio:1; position:relative;
+  }
+  .dial svg{width:100%; height:100%; display:block;}
+  .dial-label{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    text-align:center;
+  }
+  .dial-label .num{font-family:'Fraunces',serif; font-size:56px; font-weight:600; color:var(--paper); line-height:1;}
+  .dial-label .unit{font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.15em; color:var(--brass); text-transform:uppercase; margin-top:4px;}
+
+  .hero-bottom-line{
+    position:absolute; bottom:0; left:0; right:0;
+    border-top:1px solid var(--line);
+    padding:22px 0;
+  }
+  .hero-bottom-inner{display:flex; justify-content:space-between; align-items:center; max-width:1120px; margin:0 auto; padding:0 32px; flex-wrap:wrap; gap:16px;}
+  .stat-row{display:flex; gap:48px;}
+  .stat{font-family:'JetBrains Mono',monospace; font-size:13px; color:rgba(245,242,234,0.55);}
+  .stat b{color:var(--paper); font-weight:500;}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr; padding-bottom:140px;}
+    .key-visual{order:-1; max-width:220px; margin:0 auto 10px;}
+    .dial{max-width:220px;}
+    .dial-label .num{font-size:38px;}
+    .hero p.lead{max-width:none;}
+    .stat-row{gap:28px; flex-wrap:wrap;}
+  }
+
+  /* SECTION generic */
+  section{padding:120px 0;}
+  .section-head{max-width:600px; margin-bottom:64px;}
+  .section-eyebrow{
+    font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--mute); margin-bottom:18px;
+  }
+  h2{
+    font-family:'Fraunces',serif; font-weight:600; font-size:clamp(32px,4vw,46px); letter-spacing:-0.01em; line-height:1.1;
+  }
+  h2 em{font-style:italic; color:#9a7e4f; font-weight:500;}
+  .section-sub{font-size:17px; line-height:1.6; color:var(--mute); margin-top:18px;}
+
+  /* WHY / contrast section */
+  .why{background:var(--paper);}
+  .why-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line-dark); border:1px solid var(--line-dark);}
+  .why-card{background:var(--paper); padding:44px 40px;}
+  .why-card .tag{
+    font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase;
+    padding:4px 10px; border-radius:2px; display:inline-block; margin-bottom:20px;
+  }
+  .tag.bad{background:rgba(139,131,120,0.12); color:var(--mute);}
+  .tag.good{background:rgba(201,168,118,0.18); color:#8a6d3f;}
+  .why-card h3{font-family:'Fraunces',serif; font-size:22px; font-weight:600; margin-bottom:10px;}
+  .why-card p{color:var(--mute); font-size:15px; line-height:1.6;}
+  @media (max-width:780px){ .why-grid{grid-template-columns:1fr;} }
+
+  /* HOW IT WORKS - flow, not numbered steps but a continuous line */
+  .flow{background:var(--ink); color:var(--paper);}
+  .flow .section-eyebrow{color:var(--brass);}
+  .flow h2{color:var(--paper);}
+  .flow-line{
+    position:relative; margin-top:50px;
+    display:grid; grid-template-columns:repeat(4,1fr); gap:0;
+  }
+  .flow-line::before{
+    content:''; position:absolute; top:13px; left:0; right:0; height:1px; background:var(--line);
+  }
+  .flow-step{position:relative; padding-right:30px;}
+  .flow-dot{
+    width:26px; height:26px; border-radius:50%; border:1px solid var(--brass); background:var(--ink);
+    display:flex; align-items:center; justify-content:center; margin-bottom:24px; position:relative; z-index:2;
+    font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--brass);
+  }
+  .flow-step h4{font-family:'Fraunces',serif; font-size:19px; font-weight:600; margin-bottom:10px;}
+  .flow-step p{font-size:14.5px; color:rgba(245,242,234,0.6); line-height:1.6;}
+  @media (max-width:900px){
+    .flow-line{grid-template-columns:1fr; gap:36px;}
+    .flow-line::before{display:none;}
+  }
+
+  /* GALLERY / EQUIPMENT strip */
+  .strip{background:var(--paper); padding:0; }
+  .strip-row{display:flex; border-top:1px solid var(--line-dark); border-bottom:1px solid var(--line-dark);}
+  .strip-item{
+    flex:1; padding:34px 28px; border-left:1px solid var(--line-dark);
+    font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--mute); letter-spacing:0.01em;
+  }
+  .strip-item:first-child{border-left:none;}
+  .strip-item b{display:block; font-family:'Fraunces',serif; font-size:26px; color:var(--ink); font-weight:600; margin-bottom:6px; letter-spacing:-0.01em;}
+  @media (max-width:780px){
+    .strip-row{flex-wrap:wrap;}
+    .strip-item{flex:1 1 50%; border-left:none; border-top:1px solid var(--line-dark);}
+    .strip-item:nth-child(odd){border-right:1px solid var(--line-dark);}
+  }
+
+  /* REVIEW */
+  .review-section{background:var(--olive); color:var(--paper); padding:100px 0;}
+  .review-card{max-width:680px; margin:0 auto; text-align:center;}
+  .stars{color:var(--brass); font-size:20px; letter-spacing:4px; margin-bottom:28px;}
+  .review-quote{
+    font-family:'Fraunces',serif; font-size:clamp(22px,3vw,30px); font-weight:500; line-height:1.4; font-style:italic;
+    margin-bottom:32px;
+  }
+  .review-author{font-family:'JetBrains Mono',monospace; font-size:13px; color:rgba(245,242,234,0.55); letter-spacing:0.03em;}
+
+  /* PRICING / CTA */
+  .access{background:var(--paper);}
+  .access-panel{
+    background:var(--ink); color:var(--paper); border-radius:4px; padding:64px;
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:50px; align-items:center; position:relative; overflow:hidden;
+  }
+  .access-panel::before{
+    content:''; position:absolute; top:-100px; right:-100px; width:300px; height:300px; border-radius:50%;
+    background:radial-gradient(circle, rgba(201,168,118,0.15), transparent 70%);
+  }
+  .access h2{color:var(--paper); margin-bottom:18px;}
+  .access p{color:rgba(245,242,234,0.65); font-size:16px; line-height:1.7; max-width:440px;}
+  .access-list{list-style:none; margin-top:28px; display:flex; flex-direction:column; gap:14px;}
+  .access-list li{display:flex; align-items:baseline; gap:12px; font-size:15px; color:rgba(245,242,234,0.85);}
+  .access-list li::before{content:'—'; color:var(--brass); font-family:'JetBrains Mono',monospace;}
+  .access-card{
+    background:rgba(245,242,234,0.05); border:1px solid var(--line); border-radius:3px; padding:36px;
+  }
+  .access-card .row{display:flex; justify-content:space-between; align-items:baseline; padding:16px 0; border-bottom:1px solid var(--line);}
+  .access-card .row:last-of-type{border-bottom:none;}
+  .access-card .row .label{font-size:14px; color:rgba(245,242,234,0.6);}
+  .access-card .row .val{font-family:'JetBrains Mono',monospace; font-size:14px; color:var(--brass);}
+  .access-card .btn-primary{width:100%; justify-content:center; margin-top:24px;}
+  @media (max-width:900px){
+    .access-panel{grid-template-columns:1fr; padding:40px 28px;}
+  }
+
+  /* LOCATION */
+  .location{background:var(--paper); padding-bottom:140px;}
+  .loc-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start;}
+  .loc-info{display:flex; flex-direction:column; gap:24px;}
+  .loc-row{display:flex; gap:18px; padding-bottom:22px; border-bottom:1px solid var(--line-dark);}
+  .loc-row:last-child{border-bottom:none;}
+  .loc-icon{
+    width:38px; height:38px; border-radius:50%; border:1px solid var(--line-dark);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--brass); font-size:16px;
+  }
+  .loc-row h4{font-family:'Fraunces',serif; font-size:17px; font-weight:600; margin-bottom:4px;}
+  .loc-row p, .loc-row a{font-size:15px; color:var(--mute); line-height:1.55;}
+  .loc-row a:hover{color:var(--ink);}
+  .map-frame{
+    border:1px solid var(--line-dark); border-radius:3px; overflow:hidden; aspect-ratio:1/1.05; background:#e8e4d8;
+  }
+  .map-frame iframe{width:100%; height:100%; border:0; display:block;}
+  @media (max-width:900px){ .loc-grid{grid-template-columns:1fr; gap:40px;} }
+
+  /* FOOTER */
+  footer{background:var(--ink); color:rgba(245,242,234,0.5); padding:48px 0; border-top:1px solid var(--line);}
+  .foot-grid{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;}
+  .foot-logo{font-family:'Fraunces',serif; font-weight:600; font-size:18px; color:var(--paper);}
+  .foot-logo span{color:var(--brass);}
+  footer .mono{font-size:12px;}
+
+  /* reveal animation on scroll */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.is-visible{opacity:1; transform:translateY(0);}
+
+  @media (max-width:600px){
+    .wrap{padding:0 22px;}
+    section{padding:80px 0;}
+    .access-panel{padding:32px 22px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">cvič<span>sám</span><span style="color:var(--ink); opacity:0.5; font-size:14px; margin-left:6px; letter-spacing:0.05em;">BB</span></div>
+    <div class="nav-links">
+      <a href="#preco">Prečo my</a>
+      <a href="#ako">Ako to funguje</a>
+      <a href="#vybavenie">Vybavenie</a>
+      <a href="#lokalita">Lokalita</a>
+    </div>
+    <a href="#vstup" class="nav-cta">Rezervovať slot</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Lazovná 36, Banská Bystrica · Otvorené nonstop</div>
+      <h1>Celé fitko.<br>Len pre <em>teba</em>.</h1>
+      <p class="lead">Žiadne davy, žiadne čakanie na stroj, žiadne pohľady. Rezervuješ si slot, otvoríš QR kódom a priestor je celý tvoj — sám, s kamarátmi alebo s trénerom.</p>
+      <div class="hero-actions">
+        <a href="#vstup" class="btn-primary">Rezervovať cez Gymify →</a>
+        <a href="tel:+421949626950" class="btn-ghost">Zavolať: 0949 626 950</a>
+      </div>
+    </div>
+    <div class="key-visual">
+      <div class="dial">
+        <svg viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="92" fill="none" stroke="rgba(245,242,234,0.12)" stroke-width="1"/>
+          <circle cx="100" cy="100" r="78" fill="none" stroke="rgba(245,242,234,0.18)" stroke-width="1" stroke-dasharray="2 6"/>
+          <circle cx="100" cy="100" r="64" fill="none" stroke="#C9A876" stroke-width="2" stroke-dasharray="296 105" stroke-linecap="round" transform="rotate(-90 100 100)"/>
+          <g stroke="rgba(245,242,234,0.35)" stroke-width="1">
+            <line x1="100" y1="8" x2="100" y2="20"/>
+            <line x1="100" y1="180" x2="100" y2="192"/>
+            <line x1="8" y1="100" x2="20" y2="100"/>
+            <line x1="180" y1="100" x2="192" y2="100"/>
+          </g>
+        </svg>
+        <div class="dial-label">
+          <div class="num">75</div>
+          <div class="unit">min slot</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-bottom-line">
+    <div class="hero-bottom-inner">
+      <div class="stat-row">
+        <div class="stat"><b>5.0</b> hodnotenie</div>
+        <div class="stat"><b>365</b> dní v roku</div>
+        <div class="stat"><b>QR</b> samoobslužný vstup</div>
+      </div>
+      <div class="stat">Lazovná 262/36, 974 01 BB</div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="preco">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">Prečo súkromné fitko</div>
+      <h2>Bežná posilňovňa ťa <em>pozerá</em>.<br>Toto fitko ťa necháva cvičiť.</h2>
+      <p class="section-sub">Nie je to o tom, že by sme proti niečomu boli. Je to o tom, čo sme si vybrali postaviť: priestor, kde je tvoj tréning naozaj len tvoj.</p>
+    </div>
+  </div>
+  <div class="why-grid reveal">
+    <div class="why-card">
+      <span class="tag bad">Klasické fitko</span>
+      <h3>Čakáš na stroj, ktorý práve potrebuješ</h3>
+      <p>Špička, preplnená hala, cudzí ľudia okolo — tréning sa mení na manažovanie davu.</p>
+    </div>
+    <div class="why-card">
+      <span class="tag good">Cvič Sám BB</span>
+      <h3>Priestor je rezervovaný len pre tvoj slot</h3>
+      <p>Prídeš, máš všetko vybavenie pre seba na 75 minút. Nikto nečaká, nikto sa nepozerá.</p>
+    </div>
+    <div class="why-card">
+      <span class="tag bad">Klasické fitko</span>
+      <h3>Otváracie hodiny diktujú tvoj deň</h3>
+      <p>Zavreté práve vtedy, keď máš čas — ráno pred prácou alebo neskoro večer.</p>
+    </div>
+    <div class="why-card">
+      <span class="tag good">Cvič Sám BB</span>
+      <h3>Otvorené nonstop, vstup kedy chceš</h3>
+      <p>QR kód v appke Gymify ti otvorí dvere v 5 ráno aj o polnoci. Tvoj rozvrh, tvoje pravidlá.</p>
+    </div>
+  </div>
+</section>
+
+<section class="flow" id="ako">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">Ako to funguje</div>
+      <h2>Tri minúty od appky<br>k tréningu.</h2>
+    </div>
+    <div class="flow-line reveal">
+      <div class="flow-step">
+        <div class="flow-dot">①</div>
+        <h4>Stiahni Gymify</h4>
+        <p>Zaregistruj sa v appke a vyber si Cvič Sám Banská Bystrica ako svoju posilňovňu.</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-dot">②</div>
+        <h4>Dobi kredit</h4>
+        <p>Platobnou kartou priamo v appke. Žiadne predplatné, platíš len za to, čo využiješ.</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-dot">③</div>
+        <h4>Rezervuj slot</h4>
+        <p>75 minút ti stačí na poriadny tréning. Sloty sa dajú aj spojiť, ak potrebuješ dlhšie.</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-dot">④</div>
+        <h4>Otvor QR kódom</h4>
+        <p>V čase tvojho slotu otvoríš dvere telefónom. Fitko je odomknuté len pre teba.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="strip" id="vybavenie">
+  <div class="wrap">
+    <div class="section-head reveal" style="margin-bottom:40px;">
+      <div class="section-eyebrow">Vybavenie</div>
+      <h2>Všetko na <em>dobrý tréning</em><br>je tu k dispozícii.</h2>
+    </div>
+  </div>
+  <div class="strip-row reveal">
+    <div class="strip-item"><b>Voľné váhy</b>Činky, kotúče, stojany — od začiatočníckych po ťažké</div>
+    <div class="strip-item"><b>Posilňovacie stroje</b>Kompletný okruh na všetky svalové partie</div>
+    <div class="strip-item"><b>Kardio zóna</b>Pre rozcvičku aj samostatný kardio tréning</div>
+    <div class="strip-item"><b>Funkčný kút</b>Pre tréning s vlastnou váhou, mobilitu, doplnkové cviky</div>
+  </div>
+</section>
+
+<section class="review-section">
+  <div class="wrap review-card reveal">
+    <div class="stars">★★★★★</div>
+    <p class="review-quote">Výborný nápad, niečo takéto v BB chýbalo. Prídeš, odcvičíš, osprchuješ, odídeš. Nič nám nechýbalo, všetko na dobrý tréning je v tomto fitku k dispozícii.</p>
+    <div class="review-author">— PETER GOGA, GOOGLE RECENZIA</div>
+  </div>
+</section>
+
+<section class="access" id="vstup">
+  <div class="wrap">
+    <div class="access-panel reveal">
+      <div>
+        <div class="section-eyebrow" style="color:var(--brass);">Začni cvičiť</div>
+        <h2>Tvoj slot ťa čaká.</h2>
+        <p>Žiadne zmluvy na rok, žiadne čakanie na voľné miesto. Stačí appka a kredit — zvyšok si riešiš sám, presne podľa svojho rozvrhu.</p>
+        <ul class="access-list">
+          <li>Bez záväzkov a dlhodobých zmlúv</li>
+          <li>Platíš len za sloty, ktoré reálne využiješ</li>
+          <li>Vhodné aj na tréning s 2–3 ľuďmi alebo s trénerom</li>
+        </ul>
+      </div>
+      <div class="access-card">
+        <div class="row"><span class="label">Dĺžka slotu</span><span class="val mono">75 min</span></div>
+        <div class="row"><span class="label">Otváracie hodiny</span><span class="val mono">nonstop</span></div>
+        <div class="row"><span class="label">Vstup</span><span class="val mono">QR kód</span></div>
+        <div class="row"><span class="label">Platba</span><span class="val mono">kredit / karta</span></div>
+        <a href="https://cvicsam.sk/" target="_blank" rel="noopener" class="btn-primary">Rezervovať cez Gymify →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="location" id="lokalita">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">Lokalita</div>
+      <h2>Lazovná ulica,<br>Banská Bystrica.</h2>
+    </div>
+    <div class="loc-grid reveal">
+      <div class="loc-info">
+        <div class="loc-row">
+          <div class="loc-icon">📍</div>
+          <div>
+            <h4>Adresa</h4>
+            <p>Lazovná 262/36, 974 01 Banská Bystrica</p>
+          </div>
+        </div>
+        <div class="loc-row">
+          <div class="loc-icon">📞</div>
+          <div>
+            <h4>Telefón</h4>
+            <a href="tel:+421949626950">0949 626 950</a>
+          </div>
+        </div>
+        <div class="loc-row">
+          <div class="loc-icon">🕐</div>
+          <div>
+            <h4>Otváracie hodiny</h4>
+            <p>Nonstop, 365 dní v roku</p>
+          </div>
+        </div>
+        <div class="loc-row">
+          <div class="loc-icon">⭐</div>
+          <div>
+            <h4>Hodnotenie</h4>
+            <p>5.0 na Google — pripoj sa k spokojným členom</p>
+          </div>
+        </div>
+      </div>
+      <div class="map-frame">
+        <iframe src="https://maps.google.com/maps?q=Lazovn%C3%A1%20262%2F36%2C%20974%2001%20Bansk%C3%A1%20Bystrica&t=&z=15&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div class="foot-logo">cvič<span>sám</span> BB</div>
+    <div class="mono">Lazovná 262/36, Banská Bystrica · 0949 626 950</div>
+    <div class="mono">© 2026 Cvič Sám</div>
+  </div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){ e.target.classList.add('is-visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
